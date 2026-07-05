@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>BBL Great 8 - Click Bracket</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #0a0f1c;
+  color: white;
+  text-align: center;
+  margin: 0;
+}
+
+.header {
+  background: #b30000;
+  padding: 14px;
+  font-weight: bold;
+}
+
+.bracket {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+.round {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.match {
+  background: #141c2f;
+  padding: 12px;
+  border-radius: 10px;
+  width: 200px;
+}
+
+.team {
+  padding: 8px;
+  margin: 5px 0;
+  background: #1f2a44;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.team:hover {
+  background: #2d3b5f;
+}
+
+.selected {
+  background: #00c853 !important;
+  color: black;
+  font-weight: bold;
+}
+
+h3 {
+  margin-top: 20px;
+  color: #ccc;
+}
+
+.champ {
+  margin-top: 30px;
+  font-size: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🏀 BBL GREAT 8 — CLICK-TO-ADVANCE MODE</div>
+
+<div class="bracket">
+
+  <!-- QUARTERS -->
+  <div class="round">
+
+    <div class="match">
+      <div class="team" onclick="win(this,'q1')">Hawks</div>
+      <div class="team" onclick="win(this,'q1')">Dogs</div>
+    </div>
+
+    <div class="match">
+      <div class="team" onclick="win(this,'q2')">Capybaras</div>
+      <div class="team" onclick="win(this,'q2')">Vipers</div>
+    </div>
+
+    <div class="match">
+      <div class="team" onclick="win(this,'q3')">Liberty</div>
+      <div class="team" onclick="win(this,'q3')">Manatees</div>
+    </div>
+
+    <div class="match">
+      <div class="team" onclick="win(this,'q4')">Heat</div>
+      <div class="team" onclick="win(this,'q4')">Ballers</div>
+    </div>
+
+  </div>
+
+  <!-- SEMIS -->
+  <div class="round">
+
+    <div class="match">
+      <div class="team" id="s1a" onclick="win(this,'s1')">TBD</div>
+      <div class="team" id="s1b" onclick="win(this,'s1')">TBD</div>
+    </div>
+
+    <div class="match">
+      <div class="team" id="s2a" onclick="win(this,'s2')">TBD</div>
+      <div class="team" id="s2b" onclick="win(this,'s2')">TBD</div>
+    </div>
+
+  </div>
+
+  <!-- FINAL -->
+  <div class="round">
+
+    <div class="match">
+      <div class="team" id="f1a" onclick="win(this,'f1')">TBD</div>
+      <div class="team" id="f1b" onclick="win(this,'f1')">TBD</div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="champ" id="champion">🏆 Champion: TBD</div>
+
+<script>
+
+let state = {
+  q1: null,
+  q2: null,
+  q3: null,
+  q4: null,
+  s1: null,
+  s2: null,
+  f1: null
+};
+
+function win(el, match) {
+
+  // clear selection in same match
+  let parent = el.parentElement;
+  let options = parent.querySelectorAll(".team");
+  options.forEach(o => o.classList.remove("selected"));
+
+  el.classList.add("selected");
+
+  state[match] = el.textContent;
+
+  update();
+}
+
+function update() {
+
+  // SEMIS
+  if (state.q1) document.getElementById("s1a").textContent = state.q1;
+  if (state.q2) document.getElementById("s1b").textContent = state.q2;
+
+  if (state.q3) document.getElementById("s2a").textContent = state.q3;
+  if (state.q4) document.getElementById("s2b").textContent = state.q4;
+
+  // FINAL
+  if (state.s1) document.getElementById("f1a").textContent = state.s1;
+  if (state.s2) document.getElementById("f1b").textContent = state.s2;
+
+  // CHAMPION
+  if (state.f1) {
+    document.getElementById("champion").innerText =
+      "🏆 Champion: " + state.f1;
+  }
+}
+
+</script>
+
+</body>
+</html>
